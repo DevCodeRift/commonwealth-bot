@@ -1,0 +1,34 @@
+services:
+  commonwealth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?Set DISCORD_TOKEN}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:?Set DISCORD_CLIENT_ID}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:?Set DISCORD_GUILD_ID}
+      CORE_SERVICE_URL: ${CORE_SERVICE_URL:?Set CORE_SERVICE_URL}
+      SERVICE_INSTANCE_ID: ${SERVICE_INSTANCE_ID:?Set SERVICE_INSTANCE_ID}
+      SERVICE_INSTANCE_KEY: ${SERVICE_INSTANCE_KEY:?Set SERVICE_INSTANCE_KEY}
+      SERVICE_TIMEOUT_MS: ${SERVICE_TIMEOUT_MS:-30000}
+      SERVICE_SESSION_REFRESH_MINUTES: ${SERVICE_SESSION_REFRESH_MINUTES:-10}
+      DATA_DIR: /app/data
+      PORT: ${PORT:-3000}
+      VOTE_ALLOWED_STATUSES: ${VOTE_ALLOWED_STATUSES:-leader,deputy,officer,diplomat}
+      VERIFY_REQUIRE_PLAYER_LOOKUP: ${VERIFY_REQUIRE_PLAYER_LOOKUP:-false}
+      BOT_ADMIN_ROLES: ${BOT_ADMIN_ROLES:-Admin,Commonwealth Admin}
+    expose:
+      - "${PORT:-3000}"
+    volumes:
+      - commonwealth-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT || 3000)).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  commonwealth-data:

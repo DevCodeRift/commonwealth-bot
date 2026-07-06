@@ -1,0 +1,24 @@
+{
+  "name": "commonwealth-bot",
+  "version": "0.1.0",
+  "description": "Discord service for alliance verification and weighted voting.",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "check": "node --check src/index.js && node --check src/alliancePower.js && node --check src/commands.js && node --check src/config.js && node --check src/discordRoles.js && node --check src/logger.js && node --check src/nexusClient.js && node --check src/onboarding.js && node --check src/serverSetup.js && node --check src/store.js && node --check src/voteVisuals.js && node --check src/voting.js",
+    "test": "node test/voting.test.js && node test/nexusClient.test.js"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "overrides": {
+    "undici": "^7.28.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.26.4",
+    "dotenv": "^16.4.7"
+  }
+}

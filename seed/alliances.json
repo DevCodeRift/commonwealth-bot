@@ -1,0 +1,30 @@
+[
+  {
+    "tag": "ALP",
+    "name": "Alpha League",
+    "power": 100000,
+    "included": true,
+    "allies": ["BET", "GAM"]
+  },
+  {
+    "tag": "BET",
+    "name": "Beta Coalition",
+    "power": 75000,
+    "included": true,
+    "allies": ["ALP", "GAM"]
+  },
+  {
+    "tag": "GAM",
+    "name": "Gamma Accord",
+    "power": 50000,
+    "included": true,
+    "allies": ["ALP", "BET"]
+  },
+  {
+    "tag": "OBS",
+    "name": "Observer Group",
+    "power": 0,
+    "included": false,
+    "allies": []
+  }
+]
